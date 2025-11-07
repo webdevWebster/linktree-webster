@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Linktree — Dark com Capas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f13;
+        --muted: #9aa4b2;
+        --accent-1: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+        --radius: 16px;
+        --maxw: 900px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: #e6eef6;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 20px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--maxw);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .profile {
+        text-align: center;
+      }
+      .avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        overflow: hidden;
+        margin: 0 auto 16px auto;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .name {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .handle {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .bio {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 8px;
+        max-width: 400px;
+        margin-inline: auto;
+      }
+
+      .links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .link {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        color: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        width: 40%;
+        aspect-ratio: 16/9;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .link::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.7);
+        transition: transform 0.4s ease;
+      }
+
+      .link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.1)
+        );
+      }
+
+      .link:hover::before {
+        transform: scale(1.05);
+      }
+      .link:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      .link-content {
+        position: relative;
+        padding: 20px;
+        z-index: 2;
+      }
+      .link-content strong {
+        font-size: 18px;
+        font-weight: 700;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .link-content span {
+        font-size: 13px;
+        color: #d1d5db;
+      }
+
+      /* Responsividade */
+      @media (max-width: 768px) {
+        .link {
+          width: 70%;
+        }
+      }
+
+      .socials {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 24px;
+      }
+      .sbtn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        color: #e6eef6;
+      }
+      .sbtn:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 14px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="profile">
+        <div class="avatar">
+          <img src="https://picsum.photos/seed/webster/300/300" alt="Avatar" />
+        </div>
+        <div class="name">Seu Nome Aqui</div>
+        <div class="handle">@seuusername</div>
+        <div class="bio">
+          Designer • Fotógrafo • Criador. Links úteis e portfólio — toque nos
+          cards abaixo.
+        </div>
+      </div>
+
+      <div class="links">
+        <a
+          class="link"
+          href="#"
+          style="--img: url('https://picsum.photos/id/1011/800/450')"
+          target="_blank"
+        >
+          <style>
+            .link:nth-child(1)::before {
+              background-image: url("https://picsum.photos/id/1011/800/450");
+            }
+          </style>
+          <div class="link-content">
+            <strong>Meu Portfólio</strong>
+            <span>Projetos recentes e contato</span>
+          </div>
+        </a>
+        <a class="link" href="#" target="_blank">
+          <style>
+            .link:nth-child(2)::before {
+              background-image: url("https://picsum.photos/id/1005/800/450");
+            }
+          </style>
+          <div class="link-content">
+            <strong>Portfólio Fotografia</strong>
+            <span>Ensaios e eventos</span>
+          </div>
+        </a>
+        <a class="link" href="#" target="_blank">
+          <style>
+            .link:nth-child(3)::before {
+              background-image: url("https://picsum.photos/id/1003/800/450");
+            }
+          </style>
+          <div class="link-content">
+            <strong>Serviços & Preços</strong>
+            <span>Confira pacotes e ofertas</span>
+          </div>
+        </a>
+        <a class="link" href="mailto:seuemail@exemplo.com">
+          <style>
+            .link:nth-child(4)::before {
+              background-image: url("https://picsum.photos/id/1015/800/450");
+            }
+          </style>
+          <div class="link-content">
+            <strong>Contato</strong>
+            <span>seuemail@exemplo.com</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="socials">
+        <a class="sbtn" href="#" aria-label="Instagram">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="3"
+              y="3"
+              width="18"
+              height="18"
+              rx="4"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="3"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <circle cx="18" cy="6" r="0.5" fill="currentColor" />
+          </svg>
+        </a>
+        <a class="sbtn" href="#" aria-label="YouTube">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M22 7.5s-.2-1.7-.8-2.4c-.7-.9-1.6-.9-2-.9C15 4 12 4 12 4h0s-3 0-7.2.2c-.4 0-1.3 0-2 .9C2.2 5.8 2 7.5 2 7.5S2 9.2 2 10.9v2.2c0 1.7.2 3.4.2 3.4s.2 1.7.8 2.4c.7.9 1.6.9 2 .9C9 20 12 20 12 20s3 0 7.2-.2c.4 0 1.3 0 2-.9.6-.7.8-2.4.8-2.4s.2-1.7.2-3.4v-2.2C22 9.2 22 7.5 22 7.5z"
+              stroke="currentColor"
+              stroke-width="1.0"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M10 14l5-2-5-2v4z"
+              stroke="currentColor"
+              stroke-width="1.0"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <a class="sbtn" href="#" aria-label="LinkedIn">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              x="2"
+              y="2"
+              width="20"
+              height="20"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <path
+              d="M7 10v7"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M7 7a1 1 0 110-2 1 1 0 010 2z"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M11 10v7"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M11 10c2 0 3 1.2 3 3.6V17"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+      </div>
+
+      <div class="small">Desenvolvido por Webster Ribeiro</div>
+    </main>
+  </body>
+</html>
